@@ -1,0 +1,41 @@
+Kernel:
+1. q16_posinv       65c
+2. q16_sqrt         44c
+3. q16_add          31c
+4. q16_mul_to_q32   128c
+5. q32_to_q16       69c
+6. q16_int_div      46c
+7. q16_mod          28c
+8. int_div          21c
+
+Recurtion:
+1.1 q16_mul: 4. + 5.                       23c
+1.2 q16_exp: 4*4. + 3*3.                   
+1.3 q16_sigmoid: 1.2 + 3. + 1.
+1.4 gelu_exact_q16_mixed: 1.1 1.3 1.1
+1.5 q16_softmax: n*1.2 6. 1. 9.
+1.6 q16_square_to_q32: 2.6
+1.7 q32_int_div_to_q32: 2.10 2.11 
+1.8 get_q32_ex2: 2.9 1.8
+
+2.1 q32_int_div     
+2.2 q32_mul_to_q64
+2.3 q32_ge
+2.4 q32_sub
+2.5 q32_add
+2.6 q16_abs_as_u32
+2.7 q32_sqrt 
+2.8 q32_q16_add_eps
+2.9 q32_add_lo
+2.10 rem_ge_den
+2.11 rem_sub_den
+2.12 q16_sat_sub
+2.13 q32_int_div_to_q16
+
+
+
+Array operations:
+3.1 get_q32_s2: 1.6 3.
+3.2 q16_layer_norm: 1.8  1.7 1.9 1.6 2.3 2.4 2.8 2.7 1. xn: 2.12 2*1.1 3.
+3.3 q16_gemm_rowmajor
+3.4 q16_add_bias
